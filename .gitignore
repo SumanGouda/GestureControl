@@ -37,3 +37,8 @@ data/processed/
 
 # Model files (if large, track separately via Git LFS instead)
 mo
+
+.venv/
+__pycache__/
+.mp4
+videos/

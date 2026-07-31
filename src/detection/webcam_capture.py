@@ -10,6 +10,11 @@ def start_capture(camera_index=0):
         print("Cannot open camera due to an error")
         exit()
 
+    cap.set(cv2.CAP_PROP_FRAME_WIDTH, 1280)
+    cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 720)
+    cv2.namedWindow('Webcam Feed', cv2.WINDOW_NORMAL)
+    cv2.resizeWindow('Webcam Feed', 640, 480)
+
     detector = HandDetector(max_hands=1)
     controller = SystemControl()
     prev_time = 0
@@ -21,6 +26,7 @@ def start_capture(camera_index=0):
             break
 
         frame = cv2.flip(frame, 1)  # mirror effect
+        frame = frame[0:720, 300:1000]  # crop left and right edges
 
         frame, results = detector.find_hands(frame)
         landmark_list = detector.get_landmark_position(frame, results)
