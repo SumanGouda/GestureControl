@@ -1,13 +1,15 @@
-# AirDial 🖐️
+# Gesture Control 🖐️
 > Real-time gesture-controlled volume and brightness using OpenCV + MediaPipe
 
 ## Demo
-Control your system volume and screen brightness without touching your keyboard — just your hands in front of a webcam.
+Control your system volume and screen brightness without touching your keyboard — just one hand in front of a webcam. Windows only.
 
 | Hand | Gesture | Action |
 |------|---------|--------|
 | Right | Pinch open/close | Volume up/down |
 | Left | Pinch open/close | Brightness up/down |
+
+One hand is tracked at a time.
 
 ---
 
@@ -24,8 +26,8 @@ Control your system volume and screen brightness without touching your keyboard 
 ## Project Structure
 
 ```
-gesture_recognition_app/
-├── main.py
+GestureControl/
+├── main.py                       # entry point
 ├── requirements.txt
 ├── src/
 │   ├── detection/
@@ -33,23 +35,19 @@ gesture_recognition_app/
 │   │   └── hand_detector.py      # MediaPipe wrapper (landmarks, distance, handedness)
 │   └── controls/
 │       └── system_control.py     # pycaw volume + screen brightness control
-├── tests/
-│   └── test_controls.py
-├── notebooks/
-├── data/
-├── models/
-└── logs/
+└── tests/
+    └── test_controls.py          # manual hardware check
 ```
 
 ---
 
 ## Installation
 
-> Requires Python 3.12 (MediaPipe does not support Python 3.13+ yet)
+> Requires Windows, a webcam and Python 3.12
 
 ```bash
-git clone https://github.com/yourusername/airdial.git
-cd airdial
+git clone https://github.com/SumanGouda/GestureControl.git
+cd GestureControl
 py -3.12 -m venv .venv
 .venv\Scripts\activate
 pip install -r requirements.txt
@@ -64,6 +62,12 @@ python main.py
 ```
 
 Press `q` to quit the webcam window cleanly.
+
+To check volume and brightness control without the camera, run the command below. It sets your volume to 50% and brightness to 70%.
+
+```bash
+python -m tests.test_controls
+```
 
 ---
 
